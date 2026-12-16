@@ -34,6 +34,8 @@
 .title.expanded h1{transition:none;transform:scale(var(--zoom))}
 @media(prefers-reduced-motion:reduce){.subtitle{opacity:1;animation:none}}
 @keyframes subtitlePop{0%{opacity:0;transform:translateY(-18px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.blog{position:fixed;z-index:21;bottom:4vh;right:4vw;color:white;font:17px "D-DIN",sans-serif;text-decoration:none;letter-spacing:.04em;text-shadow:0 1px 5px #000}
+.blog:hover,.blog:focus-visible{text-decoration:underline;text-underline-offset:5px}
 </style>
 </head>
 <body>
@@ -45,11 +47,12 @@
  </h1>
  <div class="subtitle">Coming soon</div>
 </div>
+<a class="blog" href="devblog-12/15/index.html">Devblog &nbsp; 12/15 &nbsp; →</a>
 <script>
 const logo = document.querySelector('.title video');
 const still = document.querySelector('.title img');
 const title = document.querySelector('.title');
-const gestures = new AbortController();
+let needsSound = false;
 function fitLogo(){
  // The finished lettering occupies 84.5% of the video width and 81% of its height.
  const rect = title.getBoundingClientRect();
@@ -63,7 +66,7 @@ function showStill(){
  settle();
  logo.hidden = true;
  still.hidden = false;
- gestures.abort();
+
 }
 function expand(){
  fitLogo();
@@ -89,32 +92,35 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
      showStill();
    }
  }, {once:true});
- function enableAudio(){
-   gestures.abort();
-   if (logo.hidden || logo.ended) return;
-   logo.muted = false;
-   logo.play().catch(() => {
-     logo.muted = true;
-     logo.play().catch(showStill);
-   });
- }
  async function startIntro(){
    expand();
    still.hidden = true;
    logo.hidden = false;
+   logo.muted = false;
    logo.src = 'assets/vast-island.webm';
    logo.playbackRate = 1.35;
    logo.volume = 0.7;
-   try { await logo.play(); }
-   catch {
+   try {
+     await logo.play();
+   } catch (error) {
+     if (error.name === 'AbortError') return;
+     if (error.name !== 'NotAllowedError') return showStill();
+     // Keep the first interaction available even after silent playback finishes.
+     needsSound = true;
      logo.muted = true;
-     for (const event of ['click','keydown']) {
-       addEventListener(event, enableAudio, {signal:gestures.signal});
-     }
      try { await logo.play(); }
-     catch { showStill(); return; }
+     catch (retry) { if (retry.name !== 'AbortError') showStill(); }
    }
  }
+ function replay(event){
+   if (event.target.closest?.("a")) return;
+   if (event.type === 'keydown' && (event.repeat || !['Enter',' '].includes(event.key))) return;
+   if (!needsSound && !(logo.ended && title.contains(event.target))) return;
+   needsSound = false;
+   startIntro();
+ }
+ addEventListener('click', replay);
+ addEventListener('keydown', replay);
  startIntro();
 }
 </script>

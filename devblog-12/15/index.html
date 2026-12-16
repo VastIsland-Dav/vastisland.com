@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spawning in... | Vast Island Devblog · December 15, 2026</title>
+<link rel="icon" href="../../assets/favicon.png">
+<style>
+@font-face{font-family:DIN;src:url("../../assets/D-DIN.otf");font-display:swap}
+@font-face{font-family:Brush;src:url("../../assets/Dead Island.ttf");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#687548;color:#fffef4;font:clamp(18px,1.32vw,21px)/1.44 DIN,sans-serif}
+main{display:grid;grid-template-columns:50% 50%;max-width:1800px;margin:auto;min-height:100svh;align-items:center}
+figure{margin:0;position:sticky;top:0;height:100svh;align-self:start;display:grid;place-items:center}
+.spot{position:relative;width:min(100%,94svh);aspect-ratio:1}
+.light{position:absolute;inset:0;mask-image:radial-gradient(closest-side,#000 61%,#000e 72%,transparent 100%);overflow:hidden}
+img{position:absolute;width:177.778%;height:100%;left:-64%;top:0;object-fit:cover}
+@keyframes dawn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.light:has(img.ready){animation:dawn 1.65s ease-out both}}
+@media (scripting:enabled){img:not(.ready){opacity:0}}
+svg{position:absolute;inset:0;width:100%;height:100%;color:#fffad4}
+article{width:min(88%,640px);margin:0 auto 0 4%;padding:5vh 0}
+header,footer{display:flex;align-items:center;gap:16px;font:700 13px/1.3 DIN,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+header:before{content:"";width:34px;height:2px;background:currentColor}
+time{letter-spacing:.1em}
+h1{font:400 clamp(58px,6.25vw,112px)/1.12 Brush,sans-serif;margin:.27em 0 .18em}
+p{margin:0 0 .85em;text-wrap:pretty}
+.lead{font-size:1.22em;line-height:1.27}
+em{color:#fff5bd}
+a{color:inherit;text-underline-offset:4px}
+.discord{background:#fff1a5;color:#29321d;padding:0 .19em;font-weight:bold;text-decoration:none}
+.discord:hover,.discord:focus-visible{background:white;text-decoration:underline}
+footer{margin-top:1.9em;border-top:1px solid #fff5;padding-top:1.35em}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:850px){
+ main{display:block}
+ figure{position:relative;height:auto;padding-top:10px}
+ .spot{width:min(95vw,48svh,480px)}
+ article{width:min(87%,580px);margin:auto;padding:1em 0 3em}
+ h1{font-size:clamp(42px,12vw,78px)}
+ header{font-size:12px;gap:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<figure>
+ <div class="spot">
+  <div class="light">
+   <img src="../../assets/shore.webp" alt="A barefoot survivor stands on a sandy shore facing the trees." onload="this.classList.add('ready')">
+  </div>
+  <svg viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="currentColor">
+   <circle cx="250" cy="250" r="217" stroke-opacity=".34" stroke-width=".7"/>
+   <circle cx="250" cy="250" r="222" pathLength="120" stroke-dasharray=".07 .93" stroke-width="4" opacity=".55"/>
+   <path d="M250 24l-5 15 5-3 5 3z" fill="currentColor"/>
+   <path d="M250 460v14M26 250h14m420 0h14"/>
+   <text x="250" y="19" text-anchor="middle" font-size="13" stroke="none" fill="currentColor">N</text>
+  </svg>
+ </div>
+</figure>
+<article>
+ <header>Devblog <span aria-hidden="true">/</span> <time datetime="2026-12-15">December 15, 2026</time></header>
+ <h1>Spawning in...</h1>
+ <p class="lead">Vast is a multiplayer survival sandbox<em>… that’s in S&amp;box!</em></p>
+ <p>I came up with Vast on my own, and I’m still the entire dev team. I started building it in Unity in late 2025 and switched to S&amp;box in mid-2026.</p>
+ <p>I want Vast to feel like the survival games of 2013–2015. You’d spend half an hour finding a decent spot for a shack, then see smoke coming from the exact hill you’d picked.</p>
+ <p>That’s the feeling I want back. Keep the basics simple. Find food, put a roof over your head, figure out who you can trust. If a gadget feels out of place in a world of <strong>man vs. world vs. man</strong>, I’d rather leave it out.</p>
+ <p>Picture your first night. You’ve finally got a fire going. Someone in the trees says, “Hey, friendly?” Then a second voice behind you answers, “Yeah.”</p>
+ <p>Neither of them was talking to you.</p>
+ <p>I’m hoping to get Vast into your hands around New Year’s or early in 2027. Until then, jump into <a class="discord" href="https://discord.gg/d9W8JpGA8t" target="_blank" rel="noopener noreferrer">Discord</a> to chat about the game and suggest what I should add. So, do you keep that fire burning?</p>
+ <footer><a href="../../index.html">← &nbsp; Vast Island</a></footer>
+</article>
+</main>
+</body>
+</html>
