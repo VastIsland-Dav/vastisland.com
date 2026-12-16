@@ -47,7 +47,7 @@
  </h1>
  <div class="subtitle">Coming soon</div>
 </div>
-<a class="blog" href="devblog-12/15/index.html">Devblog &nbsp; 12/15 &nbsp; →</a>
+<a class="blog" href="devblog-12/15/" data-page>Devblog &nbsp; 12/15 &nbsp; →</a>
 <script>
 const logo = document.querySelector('.title video');
 const still = document.querySelector('.title img');
@@ -122,6 +122,16 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  addEventListener('click', replay);
  addEventListener('keydown', replay);
  startIntro();
+}
+</script>
+<script>
+if (location.protocol === 'file:') {
+  // Local files need an explicit filename to open a directory's home page.
+  for (const link of document.querySelectorAll('a[data-page]')) link.href += 'index.html';
+} else if (location.pathname.endsWith('/index.html')) {
+  const url = new URL(location.href);
+  url.pathname = url.pathname.slice(0, -'index.html'.length);
+  history.replaceState(history.state, '', url);
 }
 </script>
 </body>
